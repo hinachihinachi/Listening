@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>英語　予想問題　第3回　リスニング｜きうち学習塾</title>
+<style>*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:#222;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+.school{font-size:13px;color:#667;margin:0 0 4px}
+h1{font-size:22px;line-height:1.4;margin:0 0 6px}
+.note{font-size:14px;color:#556;margin:0 0 18px;line-height:1.6;white-space:pre-line}
+.track{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.play{flex:none;width:64px;height:64px;border-radius:50%;border:none;background:#1d6fd8;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.play:active{transform:scale(.96)}
+.play svg{width:28px;height:28px;fill:#fff}
+.track.playing .play{background:#d8481d}
+.info{flex:1;min-width:0}
+.label{font-size:18px;font-weight:bold;margin:0 0 8px;word-break:break-all}
+.bar{height:10px;background:#e3e7ec;border-radius:5px;overflow:hidden;cursor:pointer;touch-action:none}
+.fill{height:100%;width:0;background:#1d6fd8}
+.track.playing .fill{background:#d8481d}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.time{font-size:13px;color:#667;font-variant-numeric:tabular-nums}
+.restart{font-size:13px;border:1px solid #c5ccd4;background:#fff;color:#334;border-radius:14px;padding:3px 10px;cursor:pointer}
+.err{color:#c0392b;font-size:13px}</style>
+</head>
+<body>
+<main>
+<p class="school">きうち学習塾</p>
+<h1>英語　予想問題　第3回　リスニング</h1>
+<p class="note">再生ボタン（▶）を押すと放送が始まります。</p>
+<div class="track" data-src="01_%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0.mp3"><button class="play" type="button" aria-label="再生"></button><div class="info"><div class="label">リスニング</div><div class="bar"><div class="fill"></div></div><div class="row"><span class="time">0:00 / --:--</span><button class="restart" type="button">最初から</button></div></div></div>
+</main>
+<script>(function(){
+  var PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+  var PAUSE='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+  function fmt(s){if(!isFinite(s))return'--:--';s=Math.floor(s);return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+  var tracks=[].slice.call(document.querySelectorAll('.track'));
+  var audios=[];
+  tracks.forEach(function(t){
+    var a=new Audio();a.preload='none';a.src=t.getAttribute('data-src');audios.push(a);
+    var btn=t.querySelector('.play'),fill=t.querySelector('.fill'),bar=t.querySelector('.bar'),
+        time=t.querySelector('.time'),rs=t.querySelector('.restart');
+    btn.innerHTML=PLAY;
+    function show(){var d=a.duration;fill.style.width=(isFinite(d)&&d>0?a.currentTime/d*100:0)+'%';time.textContent=fmt(a.currentTime)+' / '+fmt(d);}
+    btn.addEventListener('click',function(){
+      if(a.paused){audios.forEach(function(o){if(o!==a)o.pause();});a.play().catch(function(){});}
+      else a.pause();
+    });
+    rs.addEventListener('click',function(){a.currentTime=0;show();});
+    bar.addEventListener('click',function(e){
+      if(!isFinite(a.duration))return;var r=bar.getBoundingClientRect();
+      a.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*a.duration;show();
+    });
+    a.addEventListener('play',function(){t.classList.add('playing');btn.innerHTML=PAUSE;btn.setAttribute('aria-label','一時停止');});
+    a.addEventListener('pause',function(){t.classList.remove('playing');btn.innerHTML=PLAY;btn.setAttribute('aria-label','再生');});
+    a.addEventListener('ended',function(){a.currentTime=0;show();});
+    a.addEventListener('timeupdate',show);a.addEventListener('loadedmetadata',show);
+    a.addEventListener('error',function(){time.innerHTML='<span class="err">音声を読みこめません。電波のよい所でもう一度。</span>';});
+  });
+})();</script>
+</body>
+</html>
